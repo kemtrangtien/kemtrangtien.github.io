@@ -535,6 +535,7 @@ img {
     /*padding-top: 180px;*/
     text-align: center;
     background: #ece8df url("../images/bg-banner.jpg") no-repeat top center;
+    background-size: cover;
 }
 
 .slider-banner {
@@ -605,7 +606,8 @@ img {
     float: left;
     width: 100%;
     margin-bottom: 75px;
-    background: transparent url("../images/bg-lsht.png") no-repeat top center;
+    background: transparent url("../images/bg-lsht.png") no-repeat center center;
+    background-size: 100% 100%;
     padding-top: 80px;
 }
 
@@ -704,6 +706,7 @@ img {
     float: left;
     width: 100%;
     background: transparent url("../images/bg-sanxuat.png") no-repeat bottom center;
+    background-size: cover;
     padding-bottom: 160px;
 }
 
@@ -765,6 +768,7 @@ img {
     float: left;
     width: 100%;
     background: #ece8dd url("../images/bg-nguyenlieu.png") no-repeat top center;
+    background-size: cover;
     padding-bottom: 90px;
     padding-top: 60px;
 }
@@ -1301,7 +1305,8 @@ img {
 .box-comment {
     float: left;
     width: 100%;
-    background: #f6f6f6 url("../images/bg-comment.png") no-repeat top center;
+    background: #f6f6f6 url("../images/bg-comment.png") no-repeat center bottom;
+    background-size: cover;
     padding: 70px 0px 120px;
 }
 
@@ -2227,6 +2232,7 @@ img {
     float: left;
     width: 100%;
     background: transparent url(../images/bg-page-lsht.jpg) no-repeat center top;
+    background-size: cover;
     padding: 90px 0px;
 }
 
@@ -2356,6 +2362,7 @@ img {
     width: 100%;
     padding-top: 180px;
     background: transparent url(../images/bg-page-lsht.jpg) no-repeat center 180px;
+    background-size: cover;
 }
 
 .row-breadcrumb {
@@ -2586,6 +2593,7 @@ img {
 
 .pbh-content-tab {
     background: #FFF url("../images/bg-tab-pbh.png") no-repeat center top;
+    background-size: cover;
     float: left;
     width: 100%;
     padding: 90px 0px;
@@ -3359,6 +3367,7 @@ img {
     float: left;
     width: 100%;
     background: transparent url(../images/bg-page-lsht.jpg) no-repeat center top;
+    background-size: cover;
     padding: 40px 0px 60px;
 }
 
@@ -4559,7 +4568,7 @@ img {
     float: left;
     width: 60%;
     padding: 35px 20px;
-    background: transparent url("https://kemtrangtien.vn/template/kemtrangtien/images/bg-pbk.jpg") no-repeat left top;
+    background: transparent url("../images/bg-pbh.jpg") no-repeat left top;
     background-size: 100% auto;
 }
 

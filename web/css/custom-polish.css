@@ -39,10 +39,11 @@ body {
     z-index: 10100 !important;
 }
 
-/* 5. Tuck floating 'Dang ky dai ly' card at bottom-right beside chat buttons so it never overlaps MUA NGAY or hero banner */
-.img-adv-right {
+/* 5. Tuck floating 'Dang ky dai ly' card at bottom-right beside chat buttons so it aligns cleanly and never drops below or overlaps MUA NGAY */
+.img-adv-right,
+.img-adv-right.fix-top {
     top: auto !important;
-    bottom: 20px !important;
+    bottom: 44px !important;
     right: 76px !important;
     max-width: 105px !important;
     transition: transform 0.25s ease, opacity 0.25s ease;
