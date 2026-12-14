@@ -1,0 +1,212 @@
+/* ==========================================================================
+   KEM TRANG TIEN - 3-LAYER 2D PAPER TEAR INTRO OVERLAY
+   Uses the 3 real Illustrator layers extracted from Xé giấy web (1)-01.svg:
+   - layer-cream.svg (underneath warm cream crumpled paper)
+   - layer-left.svg  (left green torn paper half)
+   - layer-right.svg (right green torn paper half)
+   ========================================================================== */
+
+body.ktt-intro-locked {
+    overflow: hidden !important;
+}
+
+#ktt-intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff4dc;
+    perspective: 1400px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.85s ease 0.35s, opacity 0.7s ease 0.45s;
+}
+
+#ktt-intro-overlay.is-tearing {
+    background: rgba(255, 244, 220, 0);
+    pointer-events: none;
+}
+
+#ktt-intro-overlay.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Poster stage */
+.ktt-intro-stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.ktt-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+.ktt-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Layer 1: Cream crumpled paper underneath */
+.ktt-layer-cream {
+    z-index: 1;
+    opacity: 1;
+    transition: opacity 0.9s ease 0.45s, transform 1.1s ease 0.4s;
+}
+
+#ktt-intro-overlay.is-tearing .ktt-layer-cream {
+    opacity: 0;
+    transform: scale(1.04);
+}
+
+/* Layer 2 & 3: Left and Right green torn paper halves (left on top of right) */
+.ktt-layer-left,
+.ktt-layer-right {
+    transition: transform 1.45s cubic-bezier(0.25, 1, 0.35, 1),
+                opacity 1.05s ease 0.4s;
+}
+
+.ktt-layer-left {
+    z-index: 3;
+    transform-origin: 20% 50%;
+}
+
+.ktt-layer-right {
+    z-index: 2;
+    transform-origin: 80% 50%;
+}
+
+/* Pre-tear subtle paper tension shake */
+#ktt-intro-overlay.is-shaking .ktt-intro-stage {
+    animation: kttPaperShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes kttPaperShake {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    20% { transform: translate3d(-3px, 1px, 0) rotate(-0.3deg); }
+    45% { transform: translate3d(3px, -1px, 0) rotate(0.3deg); }
+    70% { transform: translate3d(-2px, 1px, 0) rotate(-0.2deg); }
+}
+
+/* Tear action: Left and Right green paper halves rip apart (pure 2D GPU transform) */
+#ktt-intro-overlay.is-tearing .ktt-layer-left {
+    transform: translate3d(-78%, -4%, 0) rotate(-6deg);
+    opacity: 0;
+}
+
+#ktt-intro-overlay.is-tearing .ktt-layer-right {
+    transform: translate3d(78%, 4%, 0) rotate(6deg);
+    opacity: 0;
+}
+
+/* Particle canvas */
+#ktt-tear-particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 6;
+}
+
+/* UI Prompt & Skip button */
+.ktt-intro-hint {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(29, 53, 35, 0.9);
+    color: #fdf6e2;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    border: 1px solid rgba(253, 246, 226, 0.35);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    animation: kttHintPulse 1.8s ease-in-out infinite;
+    transition: opacity 0.25s ease;
+    white-space: nowrap;
+}
+
+#ktt-intro-overlay.is-tearing .ktt-intro-hint,
+#ktt-intro-overlay.is-tearing .ktt-intro-skip {
+    opacity: 0;
+}
+
+@keyframes kttHintPulse {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-4px); }
+}
+
+.ktt-intro-skip {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    z-index: 10;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s ease;
+}
+
+.ktt-intro-skip:hover {
+    background: rgba(0, 0, 0, 0.78);
+}
+
+/* Replay button on main page */
+#ktt-replay-intro-btn {
+    position: fixed;
+    left: 18px;
+    bottom: 20px;
+    z-index: 9990;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: #1d5c2e;
+    color: #fdf6e2;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease, background 0.2s ease;
+}
+
+#ktt-replay-intro-btn.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+#ktt-replay-intro-btn:hover {
+    background: #154522;
+}
