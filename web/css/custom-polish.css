@@ -39,19 +39,10 @@ body {
     z-index: 10100 !important;
 }
 
-/* 5. Tuck floating 'Dang ky dai ly' card at bottom-right beside chat buttons so it aligns cleanly and never drops below or overlaps MUA NGAY */
-.img-adv-right,
-.img-adv-right.fix-top {
-    top: auto !important;
-    bottom: 44px !important;
-    right: 76px !important;
-    max-width: 105px !important;
+/* 5. Keep floating 'Dang ky dai ly' card in its original position right below MUA NGAY (styled in style1f4a.css) */
+.img-adv-right {
     transition: transform 0.25s ease, opacity 0.25s ease;
 }
 .img-adv-right:hover {
     transform: translateY(-4px) scale(1.03);
-}
-.img-adv-right img {
-    width: 100%;
-    height: auto;
 }
