@@ -37,8 +37,7 @@
                 '</div>' +
             '</div>' +
             '<canvas id="ktt-tear-particles"></canvas>' +
-            '<button type="button" class="ktt-intro-skip">' + KTT_INTRO_CONFIG.skipText + '</button>' +
-            '<div class="ktt-intro-hint"><span>✂️</span><span>' + KTT_INTRO_CONFIG.hintText + '</span></div>';
+            '<button type="button" class="ktt-intro-skip">' + KTT_INTRO_CONFIG.skipText + '</button>';
 
         document.body.appendChild(overlay);
 

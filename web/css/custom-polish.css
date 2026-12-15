@@ -1,8 +1,8 @@
 /* Custom Polish & Bugfixes for Kem Trang Tien Static Campaign Site */
 
-/* 0. Warm cream paper canvas matching the 2D poster reveal */
+/* 0. White page canvas matching Figma root (#ffffff) so transparent sections don't bleed cream */
 body {
-    background-color: #fbf4e4 !important;
+    background-color: #ffffff !important;
 }
 
 /* 1. Local font to avoid CORS fallback */
@@ -45,4 +45,9 @@ body {
 }
 .img-adv-right:hover {
     transform: translateY(-4px) scale(1.03);
+}
+
+/* 6. Left-align Sản xuất paragraphs to match Figma (override justify) */
+.box-sanxuat p {
+    text-align: left !important;
 }
